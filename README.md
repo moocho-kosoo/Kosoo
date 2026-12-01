@@ -163,7 +163,7 @@ Android Chrome, iOS Safari, 데스크톱 Chrome · Edge · Safari 최신 버전.
 # 📸 AI Photo Folder Organizer (English)
 
 A web app that **sorts the photos on your phone into folders by what is actually in them**, using an AI model that runs inside your browser.
-Pick your photos, wait a moment, and they are grouped into people, scenery, food, animals, documents and everything else. Drag any photo to a different folder if you disagree, then download the result as one ZIP per folder.
+Pick your photos, wait a moment, and they are grouped into people, scenery, food, animals, documents and everything else. Tap any photo to move it to another folder if you disagree, then download the result as one ZIP with every folder inside.
 
 **▶ Open it: <https://moocho-kosoo.github.io/Kosoo/organizer/>**
 
