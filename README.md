@@ -5,6 +5,13 @@
 > AI Photo Folder Organizer — your phone browser sorts photos into folders by what is in them. Runs entirely on your device, free, nothing to install.
 > Detailed guide: **한글 / English** ↓ [아래 섹션](#-ai-사진-폴더-자동정리-korean) · [organizer/README.md](organizer/README.md)
 
+> ### 📱 안드로이드 앱 (APK) · Android app
+> **사진 자동 정리** — AI가 사진을 분류하고, **촬영 지역(EXIF GPS)을 최상위 폴더로** 삼아 폰 안에서 실제 파일을 옮겨 줍니다.
+> **→ [APK 내려받기 v1.0.0 · Download APK](https://github.com/moocho-kosoo/Kosoo/releases/download/photo-organizer-v1.0.0/photo-organizer.apk)** (약 62MB)
+>
+> The Android app classifies photos on-device and moves the real files into `Pictures/사진정리/<region>/<category>/`.
+> Full guide: [android-app/README.md](android-app/README.md) · [아래 섹션](#-사진-자동-정리-안드로이드-앱-korean)
+
 ---
 
 <div align="center">
@@ -219,6 +226,94 @@ Classification uses **CLIP**, an open-source image model, in zero-shot mode: it 
 ## 🌐 Supported browsers
 
 Android Chrome, iOS Safari, and current desktop Chrome, Edge and Safari. The first model load is heavy, so very old devices may feel slow.
+
+---
+
+# 📱 사진 자동 정리 — 안드로이드 앱 (Korean)
+
+설치형 앱입니다. 폰에 쌓인 사진을 **기기 안에서 AI가 분류**하고, **촬영 지역(EXIF GPS)을 최상위 폴더로** 삼아
+`Pictures/사진정리/` 아래에 **실제 파일을 옮겨 줍니다**. 사진은 어디로도 전송되지 않고, API 키도 서버도 필요 없습니다.
+
+[![APK 내려받기](https://img.shields.io/badge/APK_%EB%82%B4%EB%A0%A4%EB%B0%9B%EA%B8%B0-v1.0.0-1f6feb?style=for-the-badge&labelColor=111827&logo=android&logoColor=white)](https://github.com/moocho-kosoo/Kosoo/releases/download/photo-organizer-v1.0.0/photo-organizer.apk)
+
+- 패키지 `com.kosoo.photoorganizer` · 버전 1.0.0 · Android 8.0(API 26) 이상 · 약 62MB
+- 상세 설명: **[android-app/README.md](android-app/README.md)** · 빌드: `cd android-app && ./gradlew :app:assembleDebug`
+
+## 🗂️ 폴더가 만들어지는 규칙
+
+```
+Pictures/사진정리/
+├── 강원 강릉시/풍경/       ← 지역(최상위) / AI 분류(하위)
+├── 서울 성북구/인물/
+├── 부산 수영구/음식/
+└── 위치미상/문서_캡처/     ← 스크린샷처럼 GPS가 없는 사진
+```
+
+- **지역별 최상위 폴더 묶기**(기본 켜짐) 상태에서 스캔한 사진 중 **서로 다른 지역이 2곳 이상**이면
+  `사진정리/지역명/분류/` 2단계로 만듭니다. 예) `Pictures/사진정리/강원 강릉시/풍경/`
+- 사진이 **한 지역에만** 모여 있거나 토글을 끄면 중복 깊이 없이 `Pictures/사진정리/풍경/`, `…/인물/` **1단계**로 정리합니다.
+- 위치 정보가 없는 사진은 **위치미상** 폴더로 묶고, 토글을 끄면 위치미상 없이 곧바로 분류 폴더로 들어갑니다.
+- 분류 폴더: **인물 · 풍경 · 음식 · 동물 · 문서_캡처 · 기타** + 사용자가 만드는 커스텀 폴더
+
+**지역명 만드는 방법**: 사진 EXIF의 GPS(`ACCESS_MEDIA_LOCATION` + `androidx.exifinterface`) → 안드로이드 기본 `Geocoder`(한국어) →
+`서울 성북구`, `강원 강릉시` 같은 시/군/구 이름, 해외는 `국가_도시`(예: `일본_도쿄`). 지오코딩 결과는 **0.01도 격자 단위로 캐시**해 다시 쓰고,
+네트워크가 없거나 실패하면 좌표 격자명(`좌표_37.6_127.1`), GPS 자체가 없으면 `위치미상`으로 처리합니다.
+
+## 🤖 분류 방식 (온디바이스·무료)
+
+- **얼굴 감지**(`face-detection`) → 얼굴이 잡히면 `인물`
+- **이미지 라벨링**(`image-labeling`) → 한글·영문 키워드 사전과 대조해 점수화 (`풍경`·`음식`·`동물` 등)
+- **글자 인식**(`text-recognition-korean`) → 글자가 많이 읽히면 `문서_캡처`, 파일명이 `Screenshot_*` 이어도 `문서_캡처`
+- 커스텀 폴더 키워드(예: `receipt, 영수증`)가 잡히면 그 폴더를 우선 적용합니다.
+
+## 📲 설치와 사용
+
+1. 폰에서 위 APK 버튼을 눌러 내려받고, **"출처를 알 수 없는 앱"** 안내에서 브라우저(또는 파일 관리자) 설치를 허용합니다.
+2. 앱을 열고 **권한** 카드에서 ① **사진 접근 권한** ② **모든 파일 접근 권한**(설정 화면에서 이 앱 → 허용)을 켭니다.
+   ※ 모든 파일 접근이 없으면 분류·미리보기까지만 되고 실제 이동은 되지 않습니다.
+3. **스캔할 폴더** 선택 → **이동/복사**, **지역별 묶기**, **위치미상 폴더** 옵션 선택 → **사진 검색 및 AI 분류 시작**
+4. **분류 미리보기**에서 지역 칩 → 분류 칩 순서로 확인하고, 사진을 탭해 다른 폴더로 바꿀 수 있습니다(바뀐 경로 `→ Pictures/사진정리/…` 표시).
+5. **정리 실행** → 실제 파일이 옮겨지고 갤러리에 새 폴더가 바로 반영됩니다.
+6. 잘못 옮겼으면 **최근 정리 되돌리기**로 원래 위치로 복구합니다(최근 10회 기록).
+
+---
+
+# 📱 Photo Organizer — Android app (English)
+
+A real installable app that classifies photos **on the device** and **moves the files** into
+`Pictures/사진정리/`, using the **capture location (EXIF GPS) as the top-level folder**. Nothing is uploaded.
+
+- Package `com.kosoo.photoorganizer`, v1.0.0, Android 8.0+ (API 26), ~62 MB
+- Download: [photo-organizer.apk](https://github.com/moocho-kosoo/Kosoo/releases/download/photo-organizer-v1.0.0/photo-organizer.apk)
+- Full guide: **[android-app/README.md](android-app/README.md)**
+
+## Folder rules
+
+```
+Pictures/사진정리/
+├── 강원 강릉시/풍경/       ← region (top level) / AI category
+├── 서울 성북구/인물/
+└── 위치미상/문서_캡처/      ← photos without GPS (screenshots)
+```
+
+- With **group by region ON** (default) and **2+ distinct regions**, photos go to `사진정리/<region>/<category>/`.
+- With **one region only**, or the toggle OFF, there is no extra nesting: `Pictures/사진정리/풍경/`, `…/인물/`.
+- Photos without GPS go to **위치미상** (location unknown); turn that toggle off to drop them straight into a category folder.
+- Categories: 인물 · 풍경 · 음식 · 동물 · 문서_캡처 · 기타, plus your own custom folders with keywords.
+
+Region names come from EXIF GPS (`ACCESS_MEDIA_LOCATION` + `androidx.exifinterface`) → Android `Geocoder` (Korean) →
+`서울 성북구`, `강원 강릉시`, or `일본_도쿄` abroad, cached per 0.01° grid. If geocoding fails a coordinate grid name is used
+(`좌표_37.6_127.1`); with no GPS the photo is treated as location-unknown.
+
+## Install and use
+
+1. Download the APK on the phone and allow **“Install unknown apps”** for the browser.
+2. Grant **Photos** access and **All files access** (Settings → special app access → All files access → 사진 자동 정리).
+   Without all-files access you can preview but not move files.
+3. Pick folders to scan, choose Move/Copy and the region options, then tap **사진 검색 및 AI 분류 시작**.
+4. Review by region chip → category chip; tap a photo to change its target folder.
+5. Tap **정리 실행** to move/copy; the gallery updates immediately.
+6. **최근 정리 되돌리기** restores the last move batch.
 
 ---
 
