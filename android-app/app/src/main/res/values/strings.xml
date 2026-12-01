@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">사진 자동 정리</string>
+    <string name="preview_title">분류 미리보기</string>
+    <string name="custom_folder_title">커스텀 폴더</string>
+    <string name="app_subtitle">온디바이스 AI로 분류하고, 지역별 폴더로 실제 파일을 옮깁니다</string>
+
+    <string name="perm_card_title">1. 권한</string>
+    <string name="perm_photos">사진 접근 권한 허용</string>
+    <string name="perm_all_files">모든 파일 접근 권한 허용</string>
+    <string name="perm_all_files_hint">폴더 간 실제 파일 이동에 필요합니다. 설정 화면에서 이 앱을 찾아 허용해 주세요.</string>
+
+    <string name="scan_card_title">2. 스캔할 폴더</string>
+    <string name="opt_card_title">3. 정리 방식</string>
+    <string name="start_scan">사진 검색 및 AI 분류 시작</string>
+    <string name="move_mode">이동(원본 위치에서 옮김)</string>
+    <string name="copy_mode">복사(원본 유지)</string>
+    <string name="region_top">지역별 최상위 폴더로 묶기</string>
+    <string name="region_top_hint">서로 다른 지역이 2곳 이상이면 Pictures/사진정리/지역명/분류/ 로 정리합니다</string>
+    <string name="no_location_folder">위치 정보 없는 사진은 \'위치미상\' 폴더로 묶기</string>
+    <string name="custom_folder_btn">커스텀 폴더 관리</string>
+
+    <string name="execute_move">정리 실행</string>
+    <string name="undo_last">최근 정리 되돌리기</string>
+</resources>
