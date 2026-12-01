@@ -1,3 +1,12 @@
+> ### 📸 새 앱 · New app
+> **AI 사진 폴더 자동정리** — 폰에 쌓인 사진을 AI가 내용을 보고 알아서 폴더로 나눠 줍니다. 100% 기기 안에서 처리, 무료, 설치 없음.
+> **→ [바로 열기 · Open the app](https://moocho-kosoo.github.io/Kosoo/organizer/)**
+>
+> AI Photo Folder Organizer — your phone browser sorts photos into folders by what is in them. Runs entirely on your device, free, nothing to install.
+> Detailed guide: **한글 / English** ↓ [아래 섹션](#-ai-사진-폴더-자동정리-korean) · [organizer/README.md](organizer/README.md)
+
+---
+
 <div align="center">
 
 # ✂️ 사진 띠 분할
@@ -77,13 +86,141 @@ Android Chrome, iOS Safari, 데스크톱 Chrome · Edge · Safari 최신 버전�
 
 ```
 Kosoo/
-├─ index.html   ← 앱 전체. 이 파일 하나로 동작합니다
+├─ index.html   ← 사진 띠 분할 앱 전체. 이 파일 하나로 동작합니다
+├─ organizer/   ← AI 사진 폴더 자동정리 앱 (organizer/index.html)
 ├─ docs/        ← README에 쓰인 화면 이미지
 └─ README.md
 ```
 
 `index.html`은 빌드 과정이 없는 단일 파일입니다. 내려받아 브라우저로 열면 오프라인에서도 실행됩니다.
 다만 로컬 파일로 열면 브라우저 보안 정책상 `공유하기`가 막히므로, 공유까지 하려면 [웹 주소](https://moocho-kosoo.github.io/Kosoo/)로 열어 주세요.
+
+---
+
+# 📸 AI 사진 폴더 자동정리 (Korean)
+
+폰 갤러리에 쌓인 사진 수천 장을 **AI가 내용을 보고 폴더로 알아서 나눠 주는** 웹앱입니다.
+사진을 고르고 잠깐 기다리면 인물·풍경·음식·동물·문서·기타로 자동 분류되고, 마음에 안 드는 건 손으로 옮기면 됩니다. 마지막에 폴더별 ZIP으로 한 번에 내려받으면 끝.
+
+**▶ 바로 열기: <https://moocho-kosoo.github.io/Kosoo/organizer/>**
+
+설치도, 회원가입도, 서버 업로드도 없습니다. 사진은 **이 기기 안에서만** 처리됩니다.
+
+## 🖼️ 이런 앱입니다
+
+사진첩을 정리하려고 밤새 사진을 넘겨 보는 대신, 사진을 통째로 넣고 AI가 나눠 놓은 폴더를 훑어보기만 하면 됩니다.
+분류는 **CLIP**(오픈소스 이미지 인식 모델)이 사진과 폴더 이름표를 비교해 가장 잘 맞는 폴더를 고르는 방식(zero-shot)이라, 사진을 미리 학습시킬 필요가 없습니다.
+
+## ✨ 주요 기능
+
+| | 기능 | 내용 |
+|---|---|---|
+| 🤖 | **브라우저 내장 AI 자동 분류** | CLIP 모델로 사진 내용을 보고 폴더를 자동 지정. 사진은 서버로 전송되지 않고 브라우저 안에서만 추론합니다 |
+| 🗂️ | **기본 폴더 6종** | 👤 인물 · 🏞️ 풍경 · 🍚 음식 · 🐾 동물 · 📄 문서\_캡처 · 📦 기타 |
+| ➕ | **커스텀 폴더 추가** | 폴더 이름(한글)과 키워드(영어)를 직접 넣어 원하는 분류 기준 추가 — 예: `자동차` + `car, truck` |
+| 🇰🇷 | **한글 키워드 자동 변환** | `강아지`·`바다`·`영수증`처럼 한글로 적어도 내부에서 CLIP이 알아듣는 영어 힌트(`dog`, `sea beach`, `receipt`)로 바꿔 씁니다 |
+| 🔁 | **새 폴더 기준 재분류** | 폴더를 추가하면 이미 넣어 둔 사진 전체를 새 기준으로 다시 분류합니다 (분류 비용은 라벨 수와 무관) |
+| 👆 | **수동 폴더 이동** | 사진을 누르면 아래에서 시트가 올라오고, 옮길 폴더를 누르면 바로 이동합니다 |
+| 📦 | **폴더별 / 전체 ZIP 다운로드** | `이 폴더만 ZIP`은 지금 보고 있는 폴더만, `폴더별 ZIP 다운로드`는 폴더마다 디렉터리로 나눠 담은 ZIP 한 파일을 만듭니다. 함께 들어가는 `폴더별 사진 수.txt`에 폴더별 장수가 기록됩니다 |
+| 📊 | **진행률 표시** | 모델 다운로드 %와 사진 분석 `n / m` 진행률을 막대와 숫자로 보여 줍니다 |
+| 🔒 | **초기화** | `초기화`를 누르면 올린 사진 목록과 결과를 메모리에서 비웁니다 |
+
+## 🔐 프라이버시와 비용
+
+- **사진은 어디로도 가지 않습니다.** 업로드 단계가 아예 없고, 추론은 브라우저 안(WASM/WebGPU)에서만 돌아갑니다. API 키도, 계정도, 클라우드 저장도 없습니다.
+- **완전 무료**입니다. 서버 비용이 드는 구조가 아니라서 사용량 제한이나 결제가 없습니다.
+- 처음 한 번만 AI 모델(약 **155MB**)과 라이브러리를 내려받습니다. **와이파이에서 받는 걸 권장**하고, 이후에는 브라우저 캐시에 저장돼 몇 초 안에 시작합니다.
+- 인터넷이 필요한 순간은 **첫 로딩 때 모델을 받는 때뿐**입니다. 한 번 받아 두면 사진 분류 자체는 네트워크 없이도 동작합니다.
+
+## 📱 사용법
+
+### 폰에서 (Android Chrome / iPhone Safari)
+
+1. 위 주소를 폰 브라우저에서 엽니다. 홈 화면에 추가해 두면 앱처럼 바로 열 수 있습니다.
+2. 첫 방문이면 모델(약 155MB)을 내려받습니다. 와이파이에서 기다려 주세요.
+3. `사진 선택하기`를 눌러 정리할 사진을 여러 장 고릅니다. (한 번에 많이 넣을수록 오래 걸립니다)
+4. 분석이 끝나면 상단 탭에서 폴더별 결과를 확인합니다.
+5. 사진을 눌러 다른 폴더로 옮기고, `폴더별 ZIP 다운로드`로 받습니다.
+
+### PC에서 (Chrome / Edge / Safari)
+
+1. 같은 주소를 엽니다. 폴더를 통째로 끌어다 놓아도 됩니다.
+2. 결과를 확인하고 ZIP을 내려받아 사진 앱이나 클라우드에 풀어 두면 됩니다.
+
+### 팁
+
+- ZIP 안에서 폴더는 **디렉터리**로 들어갑니다. 한 번에 800MB를 넘으면 안내 문구가 뜨니 폴더별로(`이 폴더만 ZIP`) 나눠 받으세요.
+- 분류가 애매한 사진은 `기타`로 몰립니다. `기타`가 많다면 필요한 폴더를 추가해 다시 분류해 보세요.
+- 폴더 이름은 한글로, 키워드는 영어로 적는 것이 가장 정확합니다(예: `자동차` / `car, vehicle`).
+
+## 🌐 지원 브라우저
+
+Android Chrome, iOS Safari, 데스크톱 Chrome · Edge · Safari 최신 버전.
+첫 모델 로딩이 무겁기 때문에, 아주 오래된 기기에서는 느릴 수 있습니다.
+
+---
+
+# 📸 AI Photo Folder Organizer (English)
+
+A web app that **sorts the photos on your phone into folders by what is actually in them**, using an AI model that runs inside your browser.
+Pick your photos, wait a moment, and they are grouped into people, scenery, food, animals, documents and everything else. Drag any photo to a different folder if you disagree, then download the result as one ZIP per folder.
+
+**▶ Open it: <https://moocho-kosoo.github.io/Kosoo/organizer/>**
+
+No install, no sign-up, no upload. Your photos are processed **only on your own device**.
+
+## 🖼️ What it is
+
+Instead of swiping through thousands of photos by hand, drop them all in and review the folders the AI has already built.
+Classification uses **CLIP**, an open-source image model, in zero-shot mode: it compares each photo against your folder labels and picks the closest match, so nothing has to be trained on your pictures first.
+
+## ✨ Key features
+
+| | Feature | What it does |
+|---|---|---|
+| 🤖 | **On-device AI classification** | CLIP runs in the browser to label each photo. Images are never uploaded anywhere |
+| 🗂️ | **6 built-in folders** | 👤 People · 🏞️ Scenery · 🍚 Food · 🐾 Animals · 📄 Documents\_screenshots · 📦 Other |
+| ➕ | **Custom folders** | Add your own folder with a name and English keywords — e.g. `Cars` + `car, truck, vehicle` |
+| 🇰🇷 | **Korean keyword mapping** | Korean words such as `강아지`, `바다`, `영수증` are translated into CLIP-friendly English hints (`dog`, `sea beach`, `receipt`) automatically |
+| 🔁 | **Re-classifies on new folders** | Adding a folder re-runs classification over every photo already loaded, using all labels at once |
+| 👆 | **Manual move** | Tap a photo, then tap the destination folder in the sheet that slides up |
+| 📦 | **Per-folder / all ZIP download** | `이 폴더만 ZIP` downloads only the folder you are looking at; `폴더별 ZIP 다운로드` builds one ZIP with each folder as a directory, plus a `폴더별 사진 수.txt` summary of counts |
+| 📊 | **Live progress** | Model download percentage and a `n / m` analysis counter |
+| 🔒 | **Reset** | Clears the loaded photo list and results from memory |
+
+## 🔐 Privacy and cost
+
+- **Photos never leave your device.** There is no upload step; inference runs in the browser (WASM/WebGPU). No API key, no account, no cloud storage.
+- **Completely free.** There is no server behind it, so there are no quotas, credits or payments.
+- The AI model (about **155 MB**) and the library are downloaded **once**, on first load. Wi-Fi is recommended; afterwards the files come from the browser cache and start-up takes seconds.
+- The only moment the internet is needed is that first model download. Once cached, classification works without a network connection.
+
+## 📱 How to use
+
+### On a phone (Android Chrome / iPhone Safari)
+
+1. Open the link above in your phone browser — add it to your home screen to launch it like an app.
+2. On the first visit the model (~155 MB) downloads. Wait on Wi-Fi.
+3. Tap `사진 선택하기` (Choose photos) and select many photos at once.
+4. When analysis finishes, review the folder tabs at the top.
+5. Tap a photo to move it to another folder, then tap `폴더별 ZIP 다운로드` to download.
+
+### On a desktop (Chrome / Edge / Safari)
+
+1. Open the same link; you can drag a whole folder onto the drop area.
+2. Check the results and unzip the downloads into your photo app or cloud drive.
+
+### Tips
+
+- Inside the ZIP each folder is a **directory**. Above 800 MB in one archive the app asks you to download folder by folder with `이 폴더만 ZIP`.
+- Photos the model is unsure about land in `기타 / Other`. If that folder is large, add the folders you need and re-classify.
+- Best accuracy comes from a Korean folder name with English keywords (`자동차` / `car, vehicle`).
+
+## 🌐 Supported browsers
+
+Android Chrome, iOS Safari, and current desktop Chrome, Edge and Safari. The first model load is heavy, so very old devices may feel slow.
+
+---
 
 <div align="center">
 <sub>만든 사람 · <a href="https://x.com/Whiskey_Achon">@Whiskey_Achon</a></sub>
